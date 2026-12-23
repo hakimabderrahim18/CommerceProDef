@@ -175,8 +175,8 @@ export default function App() {
       {/* Hero Section */}
       <section className="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 bg-gradient-to-b from-white via-slate-50 to-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-6 min-w-0 space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold">
                 <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                 <span>فترة تجريبية مجانية كاملة لمدة 3 أيام مفعلة تلقائياً</span>
@@ -214,7 +214,7 @@ export default function App() {
               </p>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 min-w-0">
               <ScreenshotFrame
                 src="/screenshots/dashboard.png"
                 alt="لوحة التحكم CommercePro"

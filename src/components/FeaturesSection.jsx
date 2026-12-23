@@ -44,8 +44,8 @@ export default function FeaturesSection() {
         </div>
 
         {/* Active Module Content + Screenshot */}
-        <div className="grid lg:grid-cols-12 gap-8 items-center bg-slate-50 rounded-3xl p-5 sm:p-8 border border-slate-200">
-          <div className="lg:col-span-5 space-y-4 sm:space-y-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-slate-50 rounded-3xl p-5 sm:p-8 border border-slate-200">
+          <div className="lg:col-span-5 min-w-0 space-y-4 sm:space-y-5">
             <span className="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-extrabold">
               {current.badge}
             </span>
@@ -65,7 +65,7 @@ export default function FeaturesSection() {
             </ul>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 min-w-0">
             <ScreenshotFrame
               key={current.id}
               src={current.screenshot}

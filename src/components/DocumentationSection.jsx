@@ -49,9 +49,9 @@ export default function DocumentationSection() {
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Sidebar list */}
-          <div className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-3 space-y-1 shadow-xs">
+          <div className="lg:col-span-4 min-w-0 bg-white rounded-2xl border border-slate-200 p-3 space-y-1 shadow-xs">
             {filteredDocs.length === 0 ? (
               <p className="p-4 text-sm text-slate-500 text-center">
                 لم يتم العثور على نتائج لـ « {query} ».
@@ -83,7 +83,7 @@ export default function DocumentationSection() {
           </div>
 
           {/* Guide Details */}
-          <div className="lg:col-span-8 bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 shadow-xs space-y-6">
+          <div className="lg:col-span-8 min-w-0 bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 shadow-xs space-y-6">
             <div>
               <h3 className="text-xl sm:text-2xl font-black text-slate-900">{activeDoc.title}</h3>
               <p className="text-slate-600 text-sm sm:text-base mt-1">{activeDoc.summary}</p>
