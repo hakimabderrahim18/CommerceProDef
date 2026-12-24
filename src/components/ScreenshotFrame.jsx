@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Maximize2, X, Image as ImageIcon } from 'lucide-react';
 
-export default function ScreenshotFrame({ src, alt, label, className = '' }) {
+export default function ScreenshotFrame({ src, alt, label, labels = {}, className = '' }) {
   const [missing, setMissing] = useState(false);
   const [zoomed, setZoomed] = useState(false);
 
@@ -16,7 +16,7 @@ export default function ScreenshotFrame({ src, alt, label, className = '' }) {
             <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80 shrink-0" />
             <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80 shrink-0" />
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 shrink-0" />
-            <span className="mr-2 text-[11px] font-medium text-slate-400 truncate">
+            <span className="mx-2 text-[11px] font-medium text-slate-400 truncate">
               {label || alt}
             </span>
           </div>
@@ -25,7 +25,7 @@ export default function ScreenshotFrame({ src, alt, label, className = '' }) {
               type="button"
               onClick={() => setZoomed(true)}
               className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition cursor-pointer shrink-0"
-              title="تكبير الصورة"
+              title={labels.zoom || 'Zoom'}
             >
               <Maximize2 className="w-3.5 h-3.5" />
             </button>
@@ -51,11 +51,11 @@ export default function ScreenshotFrame({ src, alt, label, className = '' }) {
             </div>
             <p className="text-sm font-bold text-white mb-1">{label || alt}</p>
             <p className="text-xs text-slate-400 max-w-sm">
-              ضع صورة الشاشة في{' '}
+              {labels.placeholderStart || ''}{' '}
               <code dir="ltr" className="px-1.5 py-0.5 rounded bg-slate-950 text-blue-300 font-mono text-[11px]">
                 public{src}
               </code>{' '}
-              لعرضها هنا تلقائياً.
+              {labels.placeholderEnd || ''}
             </p>
           </div>
         )}
@@ -70,8 +70,8 @@ export default function ScreenshotFrame({ src, alt, label, className = '' }) {
           <button
             type="button"
             onClick={() => setZoomed(false)}
-            className="absolute top-4 left-4 p-2 rounded-full bg-slate-800 text-white hover:bg-slate-700 transition cursor-pointer"
-            aria-label="إغلاق"
+            className="absolute top-4 end-4 p-2 rounded-full bg-slate-800 text-white hover:bg-slate-700 transition cursor-pointer"
+            aria-label={labels.close || 'Close'}
           >
             <X className="w-5 h-5" />
           </button>

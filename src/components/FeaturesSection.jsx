@@ -1,30 +1,31 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Sparkles } from 'lucide-react';
-import { FEATURES } from '../data/features';
+import { FEATURES_BY_LANG } from '../data/features';
 import ScreenshotFrame from './ScreenshotFrame';
 
-export default function FeaturesSection() {
-  const [activeId, setActiveId] = useState(FEATURES[0].id);
-  const current = FEATURES.find((f) => f.id === activeId) || FEATURES[0];
+export default function FeaturesSection({ lang = 'ar', t }) {
+  const features = FEATURES_BY_LANG[lang] || FEATURES_BY_LANG.ar;
+  const [activeId, setActiveId] = useState(features[0].id);
+  const current = features.find((f) => f.id === activeId) || features[0];
 
   return (
     <section id="fonctionnalites" className="py-16 sm:py-20 bg-white border-y border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200 mb-3">
-            <Sparkles className="w-3.5 h-3.5" /> مميزات متكاملة
+            <Sparkles className="w-3.5 h-3.5" /> {t.features.badge}
           </span>
           <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            كل تجارتك في برنامج واحد
+            {t.features.title}
           </h2>
           <p className="mt-3 text-slate-600 text-sm sm:text-lg">
-            استكشف كل وحدة في CommercePro مع واجهاتها المصممة للسرعة عند البيع والدقة في الحسابات.
+            {t.features.subtitle}
           </p>
         </div>
 
         {/* Module Selector Tabs */}
         <div className="flex flex-wrap justify-center gap-2 mb-8 sm:mb-10">
-          {FEATURES.map((item) => {
+          {features.map((item) => {
             const active = item.id === activeId;
             return (
               <button
@@ -67,10 +68,11 @@ export default function FeaturesSection() {
 
           <div className="lg:col-span-7 min-w-0">
             <ScreenshotFrame
-              key={current.id}
+              key={`${lang}-${current.id}`}
               src={current.screenshot}
               alt={current.title}
               label={current.screenshotLabel}
+              labels={t.screenshot}
             />
           </div>
         </div>
